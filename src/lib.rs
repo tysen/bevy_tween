@@ -479,10 +479,7 @@ pub struct TweenCorePlugin {
 impl Plugin for TweenCorePlugin {
     fn build(&self, app: &mut App) {
         if !app.is_plugin_added::<bevy_time_runner::TimeRunnerPlugin>() {
-            app.add_plugins(bevy_time_runner::TimeRunnerPlugin {
-                schedule: self.app_resource.schedule,
-                enable_debug: self.enable_debug,
-            });
+            app.add_plugins(bevy_time_runner::TimeRunnerPlugin::<()>::in_schedule(self.app_resource.schedule));
         }
         app.configure_sets(
             self.app_resource.schedule,
